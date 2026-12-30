@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "./LanguageProvider";
+import Image from "next/image";
 import { useState } from "react";
 import { X } from "lucide-react";
 
@@ -18,190 +19,190 @@ export function Tableau() {
   const photos: Photo[] = [
     {
       id: "1",
-      src: "/images/tableau/bachatamalaga.jpg",
+      src: "/images/tableau/bachatamalaga.webp",
       alt: "Bachata Málaga 1",
       rotation: -3,
     },
     {
       id: "2",
-      src: "/images/tableau/bachatamalaga2.png",
+      src: "/images/tableau/bachatamalaga2.webp",
       alt: "Bachata Málaga 2",
       rotation: 2,
     },
     {
       id: "3",
-      src: "/images/tableau/bachatamalaga3.png",
+      src: "/images/tableau/bachatamalaga3.webp",
       alt: "Bachata Málaga 3",
       rotation: -4,
     },
     {
       id: "4",
-      src: "/images/tableau/bachatamalaga4.png",
+      src: "/images/tableau/bachatamalaga4.webp",
       alt: "Bachata Málaga 4",
       rotation: 3,
     },
     // Nuevas imágenes añadidas
     {
       id: "5",
-      src: "/images/tableau/bachatamalaga5.png",
+      src: "/images/tableau/bachatamalaga5.webp",
       alt: "Bachata Málaga 5",
       rotation: -2,
     },
     {
       id: "6",
-      src: "/images/tableau/bachatamalaga6.png",
+      src: "/images/tableau/bachatamalaga6.webp",
       alt: "Bachata Málaga 6",
       rotation: 2,
     },
     {
       id: "7",
-      src: "/images/tableau/bachatamalaga7.png",
+      src: "/images/tableau/bachatamalaga7.webp",
       alt: "Bachata Málaga 7",
       rotation: -3,
     },
     {
       id: "8",
-      src: "/images/tableau/bachatamalaga8.png",
+      src: "/images/tableau/bachatamalaga8.webp",
       alt: "Bachata Málaga 8",
       rotation: 3,
     },
     {
       id: "9",
-      src: "/images/tableau/bachatamalaga9.png",
+      src: "/images/tableau/bachatamalaga9.webp",
       alt: "Bachata Málaga 9",
       rotation: 0,
     },
     // 3 nuevas imágenes PNG añadidas
     {
       id: "10",
-      src: "/images/tableau/bachatamalaga10.png",
+      src: "/images/tableau/bachatamalaga10.webp",
       alt: "Bachata Málaga 10",
       rotation: -2,
     },
     {
       id: "11",
-      src: "/images/tableau/bachatamalaga11.png",
+      src: "/images/tableau/bachatamalaga11.webp",
       alt: "Bachata Málaga 11",
       rotation: 2,
     },
     {
       id: "12",
-      src: "/images/tableau/bachatamalaga12.png",
+      src: "/images/tableau/bachatamalaga12.webp",
       alt: "Bachata Málaga 12",
       rotation: 1,
     },
     // Nuevas imágenes 13-17 añadidas
     {
       id: "13",
-      src: "/images/tableau/bachatamalaga13.png",
+      src: "/images/tableau/bachatamalaga13.webp",
       alt: "Bachata Málaga 13",
       rotation: -2,
     },
     {
       id: "14",
-      src: "/images/tableau/bachatamalaga14.png",
+      src: "/images/tableau/bachatamalaga14.webp",
       alt: "Bachata Málaga 14",
       rotation: 3,
     },
     {
       id: "15",
-      src: "/images/tableau/bachatamalaga15.png",
+      src: "/images/tableau/bachatamalaga15.webp",
       alt: "Bachata Málaga 15",
       rotation: -1,
     },
     {
       id: "16",
-      src: "/images/tableau/bachatamalaga16.png",
+      src: "/images/tableau/bachatamalaga16.webp",
       alt: "Bachata Málaga 16",
       rotation: 2,
     },
     {
       id: "17",
-      src: "/images/tableau/bachatamalaga17.png",
+      src: "/images/tableau/bachatamalaga17.webp",
       alt: "Bachata Málaga 17",
       rotation: -3,
     },
     {
       id: "18",
-      src: "/images/tableau/bachatamalaga18.png",
+      src: "/images/tableau/bachatamalaga18.webp",
       alt: "Bachata Málaga 18",
       rotation: 2,
     },
     {
       id: "19",
-      src: "/images/tableau/bachatamalaga19.png",
+      src: "/images/tableau/bachatamalaga19.webp",
       alt: "Bachata Málaga 19",
       rotation: -1,
     },
     {
       id: "20",
-      src: "/images/tableau/bachatamalaga20.png",
+      src: "/images/tableau/bachatamalaga20.webp",
       alt: "Bachata Málaga 20",
       rotation: 3,
     },
     {
       id: "21",
-      src: "/images/tableau/bachatamalaga21.png",
+      src: "/images/tableau/bachatamalaga21.webp",
       alt: "Bachata Málaga 21",
       rotation: -2,
     },
     {
       id: "22",
-      src: "/images/tableau/bachatamalaga22.png",
+      src: "/images/tableau/bachatamalaga22.webp",
       alt: "Bachata Málaga 22",
       rotation: 2,
     },
     {
       id: "23",
-      src: "/images/tableau/bachatamalaga23.png",
+      src: "/images/tableau/bachatamalaga23.webp",
       alt: "Bachata Málaga 23",
       rotation: -3,
     },
     {
       id: "24",
-      src: "/images/tableau/bachatamalaga24.png",
+      src: "/images/tableau/bachatamalaga24.webp",
       alt: "Bachata Málaga 24",
       rotation: 1,
     },
     {
       id: "25",
-      src: "/images/tableau/bachatamalaga25.png",
+      src: "/images/tableau/bachatamalaga25.webp",
       alt: "Bachata Málaga 25",
       rotation: -2,
     },
     {
       id: "26",
-      src: "/images/tableau/bachatamalaga26.png",
+      src: "/images/tableau/bachatamalaga26.webp",
       alt: "Bachata Málaga 26",
       rotation: 3,
     },
     {
       id: "27",
-      src: "/images/tableau/bachatamalaga27.png",
+      src: "/images/tableau/bachatamalaga27.webp",
       alt: "Bachata Málaga 27",
       rotation: -1,
     },
     {
       id: "28",
-      src: "/images/tableau/bachatamalaga28.png",
+      src: "/images/tableau/bachatamalaga28.webp",
       alt: "Bachata Málaga 28",
       rotation: 2,
     },
     {
       id: "29",
-      src: "/images/tableau/bachatamalaga29.png",
+      src: "/images/tableau/bachatamalaga29.webp",
       alt: "Bachata Málaga 29",
       rotation: -3,
     },
     {
       id: "30",
-      src: "/images/tableau/bachatamalaga30.png",
+      src: "/images/tableau/bachatamalaga30.webp",
       alt: "Bachata Málaga 30",
       rotation: 1,
     },
     {
       id: "31",
-      src: "/images/tableau/bachatamalaga31.png",
+      src: "/images/tableau/bachatamalaga31.webp",
       alt: "Bachata Málaga 31",
       rotation: -2,
     },
@@ -252,12 +253,13 @@ export function Tableau() {
                       transition: "transform 0.3s ease, box-shadow 0.3s ease",
                     }}
                   >
-                    <div className="aspect-square overflow-hidden bg-gray-100">
-                      <img
+                    <div className="relative aspect-square overflow-hidden bg-gray-100">
+                      <Image
                         src={photo.src}
                         alt={photo.alt}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
+                        fill
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-cover"
                       />
                     </div>
                   </div>

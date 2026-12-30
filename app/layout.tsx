@@ -27,9 +27,6 @@ export const metadata: Metadata = {
   publisher: "jorgecalleja.dev",
   generator: "jorgecalleja.dev",
   metadataBase: new URL("https://www.bachataalairelibre.com/"),
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },

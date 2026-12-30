@@ -5,8 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, Clock, Tag } from "lucide-react";
 import { Metadata } from "next";
+import { blogAlternates } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Blog - Bachata al Aire Libre | Consejos, Tutoriales y Eventos",
   description:
     "Clases de salsa y bachata al aire libre en Málaga con Carlos Yépez. Grupos reducidos (5-20 personas) para atención personalizada. ¡Aprende a bailar con pasión!",
@@ -75,6 +76,14 @@ type SupportedLang = keyof typeof blogUI;
 
 interface BlogPageProps {
   searchParams: Promise<{ tag?: string; lang?: string }>;
+}
+
+// Las vistas filtradas por ?tag= apuntan al listado completo de su idioma.
+export async function generateMetadata({
+  searchParams,
+}: BlogPageProps): Promise<Metadata> {
+  const { lang } = await searchParams;
+  return { ...baseMetadata, alternates: blogAlternates("/blog", lang) };
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
