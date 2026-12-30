@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react";
 import { Metadata } from "next";
+import { blogAlternates } from "@/lib/seo";
 
 const blogPostUI = {
   es: {
@@ -112,6 +113,7 @@ export async function generateMetadata({
     description: post.excerpt,
     keywords: [...post.tags, "bachata", "salsa", "málaga", "baile"],
     authors: [{ name: post.author }],
+    alternates: blogAlternates(`/blog/${slug}`, lang),
     openGraph: {
       title: post.title,
       description: post.excerpt,

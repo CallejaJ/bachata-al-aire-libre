@@ -16,7 +16,7 @@ The homepage is a single-page layout composed of independently managed React com
 | **Pricing** | `Pricing.tsx` | Tier cards with embedded video backgrounds and WhatsApp CTAs |
 | **Community** | `Comunidad.tsx` | WhatsApp group QR code and member count display |
 | **Testimonials** | `Testimonials.tsx` | Carousel of reviews sourced from Meetup |
-| **Photo Gallery** | `Tableau.tsx` | 20-image grid from `public/images/tableau/` |
+| **Photo Gallery** | `Tableau.tsx` | 31-photo WebP grid from `public/images/tableau/`, converted with `scripts/convert-tableau.mjs` |
 | **FAQ** | `FAQ.tsx` | Accordion with 8 questions, fully translated |
 | **Location** | `GMapsWrapper.tsx` | Embedded Google Maps for Calle Alcazabilla, Málaga |
 
