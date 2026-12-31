@@ -22,14 +22,14 @@ export default function Home() {
       <Header />
       <MusicPlayer />
       <Hero />
-      <Tableau />
       <HowItWorks />
-      <Benefits />
+      <Tableau />
       <Pricing />
-      <Comunidad />
+      <Benefits />
       <Testimonials />
+      <Comunidad />
       <FAQ />
-      <GMapsWrapper height={450} />
+      <GMapsWrapper />
       <Footer />
     </main>
   );

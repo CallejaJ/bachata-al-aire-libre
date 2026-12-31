@@ -3,51 +3,48 @@
 import { useLanguage } from "./LanguageProvider";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
 
 export function FAQ() {
   const { t } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-background py-20 px-4">
-      <div className="container mx-auto max-w-4xl">
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-balance font-bold text-foreground text-4xl md:text-5xl">
-            {t.faq.title}
-          </h2>
-          <p className="text-balance text-muted-foreground text-xl">
-            {t.faq.subtitle}
-          </p>
-        </div>
+    <section className="px-4 py-16 md:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <SectionHeading title={t.faq.title} subtitle={t.faq.subtitle} />
 
-        <div className="w-full space-y-4">
-          {t.faq.questions.map((item, index) => (
-            <div
-              key={index}
-              className="border-2 rounded-lg hover:border-primary transition-colors"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full text-left px-6 py-6 flex justify-between items-start gap-4"
-              >
-                <span className="text-lg font-semibold hover:text-primary">
-                  {item.question}
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 flex-shrink-0 transition-transform ${
-                    openIndex === index ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              {openIndex === index && (
-                <div className="px-6 pb-6 pt-2">
-                  <p className="text-muted-foreground text-base leading-relaxed">
-                    {item.answer}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+        <div className="divide-y divide-border border-y border-border">
+          {t.faq.questions.map((item, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div key={item.question}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${index}`}
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    className="flex w-full items-start justify-between gap-4 py-5 text-left text-lg font-semibold hover:text-primary"
+                  >
+                    {item.question}
+                    <ChevronDown
+                      className={`mt-1 h-5 w-5 shrink-0 transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </h3>
+                <p
+                  id={`faq-${index}`}
+                  hidden={!isOpen}
+                  className="max-w-prose pb-6 text-muted-foreground"
+                >
+                  {item.answer}
+                </p>
+              </div>
+            );
+          })}
         </div>
 
         {/* Schema.org FAQ Markup */}

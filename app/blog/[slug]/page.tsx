@@ -7,6 +7,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react";
 import { Metadata } from "next";
+import { SyncLanguage } from "@/components/LanguageProvider";
+import { parseLang, withLang } from "@/lib/lang";
 import { blogAlternates } from "@/lib/seo";
 
 const blogPostUI = {
@@ -80,11 +82,9 @@ const blogPostUI = {
   },
 } as const;
 
-type SupportedLang = keyof typeof blogPostUI;
-
 interface PageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ lang?: string }>;
+  searchParams: Promise<{ lang?: string | string[] }>;
 }
 
 export async function generateStaticParams() {
@@ -99,10 +99,9 @@ export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { lang } = await searchParams;
-  const resolvedLang = (lang as SupportedLang) ?? "es";
-  const ui = blogPostUI[resolvedLang] ?? blogPostUI.es;
-  const post = await getPostBySlug(slug, resolvedLang);
+  const lang = parseLang((await searchParams).lang);
+  const ui = blogPostUI[lang];
+  const post = await getPostBySlug(slug, lang);
 
   if (!post) {
     return { title: ui.notFound };
@@ -120,7 +119,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
-      images: post.image ? [post.image] : [],
+      images: [post.image],
     },
   };
 }
@@ -130,30 +129,28 @@ export default async function BlogPostPage({
   searchParams,
 }: PageProps) {
   const { slug } = await params;
-  const { lang } = await searchParams;
-  const resolvedLang = (lang as SupportedLang) ?? "es";
-  const ui = blogPostUI[resolvedLang] ?? blogPostUI.es;
+  const { lang: requestedLang } = await searchParams;
+  const lang = parseLang(requestedLang);
+  const ui = blogPostUI[lang];
 
-  const post = await getPostBySlug(slug, resolvedLang);
+  const post = await getPostBySlug(slug, lang);
   if (!post) {
     notFound();
   }
 
-  const featuredImage = "/logo/logo-trans.png";
-  const relatedPosts = await getRelatedPosts(slug, resolvedLang);
-
-  const langParam = resolvedLang !== "es" ? `?lang=${resolvedLang}` : "";
+  const relatedPosts = await getRelatedPosts(slug, lang);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div lang={lang} className="min-h-screen bg-background flex flex-col">
+      <SyncLanguage lang={lang} remember={requestedLang === lang} />
       <Header />
 
       {/* Hero Section */}
-      <article className="pt-32 pb-12">
+      <article className="pt-28 pb-12">
         <div className="container mx-auto max-w-4xl px-6 md:px-12">
           {/* Back Button */}
           <Link
-            href={`/blog${langParam}`}
+            href={withLang("/blog", lang)}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -202,10 +199,11 @@ export default async function BlogPostPage({
           {/* Featured Image */}
           <div className="relative aspect-video rounded-xl overflow-hidden mb-12 bg-muted">
             <Image
-              src={featuredImage}
-              alt={post.title}
+              src={post.image}
+              alt=""
               fill
-              className="object-contain filter-blue"
+              sizes="(max-width: 896px) 100vw, 896px"
+              className="object-cover"
               priority
             />
           </div>
@@ -272,22 +270,19 @@ export default async function BlogPostPage({
           <div className="container mx-auto max-w-7xl px-6 md:px-12">
             <h2 className="text-3xl font-bold mb-8">{ui.relatedPosts}</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {relatedPosts.map((relatedPost) => {
-                const relatedPostImage =
-                  relatedPost.image || "/logo/logo-trans.png";
-
-                return (
+              {relatedPosts.map((relatedPost) => (
                   <Link
                     key={relatedPost.slug}
-                    href={`/blog/${relatedPost.slug}${langParam}`}
+                    href={withLang(`/blog/${relatedPost.slug}`, lang)}
                     className="group bg-card border border-border rounded-xl overflow-hidden hover:shadow-lg transition-all"
                   >
                     <div className="relative aspect-video overflow-hidden bg-muted">
                       <Image
-                        src={relatedPostImage}
-                        alt={relatedPost.title}
+                        src={relatedPost.image}
+                        alt=""
                         fill
-                        className="object-contain filter-blue group-hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="p-4">
@@ -302,8 +297,7 @@ export default async function BlogPostPage({
                       </div>
                     </div>
                   </Link>
-                );
-              })}
+              ))}
             </div>
           </div>
         </section>

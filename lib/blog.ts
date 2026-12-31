@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
+import type { Lang } from "./lang";
 
 const blogRoot = path.join(process.cwd(), "content/blog");
 
@@ -37,13 +38,31 @@ function calculateReadingTime(text: string): string {
   return `${minutes} min`;
 }
 
-function getPostsDirectory(lang: string): string {
-  const dir = path.join(blogRoot, lang);
-  // Fallback to Spanish if lang directory doesn't exist
-  return fs.existsSync(dir) ? dir : path.join(blogRoot, "es");
+// Foto de portada de cada artículo cuando el markdown no define `image`.
+const COVERS: Record<string, number> = {
+  "bachata-grupos-cruceros-malaga": 9,
+  "bailar-bachata-mayor-edad": 20,
+  "beneficios-bailar-bachata": 14,
+  "cuanto-tiempo-aprender-bachata": 28,
+  "diferencia-bachata-salsa": 19,
+  "mejores-destinos-bailar-mundo": 25,
+  "mejores-lugares-bailar-malaga": 24,
+  "necesito-pareja-aprender-bachata": 29,
+  "pasos-basicos-bachata-principiantes": 30,
+  "ropa-zapatos-bailar-bachata": 26,
+};
+
+function getCover(slug: string, image?: string): string {
+  if (image) return image;
+  const photo = COVERS[slug] ?? 18;
+  return `/images/tableau/bachatamalaga${photo}.webp`;
 }
 
-export async function getAllPosts(lang = "es"): Promise<BlogPostMetadata[]> {
+function getPostsDirectory(lang: Lang): string {
+  return path.join(blogRoot, lang);
+}
+
+export async function getAllPosts(lang: Lang = "es"): Promise<BlogPostMetadata[]> {
   const postsDirectory = getPostsDirectory(lang);
 
   if (!fs.existsSync(postsDirectory)) {
@@ -65,7 +84,7 @@ export async function getAllPosts(lang = "es"): Promise<BlogPostMetadata[]> {
         date: data.date,
         author: data.author,
         excerpt: data.excerpt,
-        image: data.image,
+        image: getCover(slug, data.image),
         tags: data.tags || [],
         readingTime: calculateReadingTime(content),
       };
@@ -82,8 +101,11 @@ export async function getAllPosts(lang = "es"): Promise<BlogPostMetadata[]> {
 
 export async function getPostBySlug(
   slug: string,
-  lang = "es"
+  lang: Lang = "es"
 ): Promise<BlogPost | null> {
+  // El slug llega de la URL: solo se aceptan nombres de archivo del blog.
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
+
   try {
     const postsDirectory = getPostsDirectory(lang);
     const fullPath = path.join(postsDirectory, `${slug}.md`);
@@ -100,7 +122,7 @@ export async function getPostBySlug(
       date: data.date,
       author: data.author,
       excerpt: data.excerpt,
-      image: data.image,
+      image: getCover(slug, data.image),
       tags: data.tags || [],
       content: contentHtml,
       readingTime: calculateReadingTime(content),
@@ -113,7 +135,7 @@ export async function getPostBySlug(
 
 export async function getPostsByTag(
   tag: string,
-  lang = "es"
+  lang: Lang = "es"
 ): Promise<BlogPostMetadata[]> {
   const allPosts = await getAllPosts(lang);
   return allPosts.filter((post) =>
@@ -121,7 +143,7 @@ export async function getPostsByTag(
   );
 }
 
-export async function getAllTags(lang = "es"): Promise<string[]> {
+export async function getAllTags(lang: Lang = "es"): Promise<string[]> {
   const allPosts = await getAllPosts(lang);
   const tagsSet = new Set<string>();
 
@@ -134,7 +156,7 @@ export async function getAllTags(lang = "es"): Promise<string[]> {
 
 export async function getRelatedPosts(
   currentSlug: string,
-  lang = "es",
+  lang: Lang = "es",
   limit = 3
 ): Promise<BlogPostMetadata[]> {
   const currentPost = await getPostBySlug(currentSlug, lang);

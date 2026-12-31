@@ -1,78 +1,49 @@
-"use client"
+"use client";
 
-import { useLanguage } from "./LanguageProvider"
-import { Card } from "./ui/card"
-import { Heart, Sun, Smile, Music } from "lucide-react"
+import { Heart, Music, Smile, Sun } from "lucide-react";
+import Image from "next/image";
+import { useLanguage } from "./LanguageProvider";
 
 export function Benefits() {
-  const { t } = useLanguage()
-
+  const { t } = useLanguage();
+  const b = t.benefits;
   const benefits = [
-    {
-      icon: Heart,
-      title: t.benefits.benefit1.title,
-      description: t.benefits.benefit1.description,
-      color: "text-red-500",
-      bgColor: "bg-red-50 dark:bg-red-950",
-    },
-    {
-      icon: Sun,
-      title: t.benefits.benefit2.title,
-      description: t.benefits.benefit2.description,
-      color: "text-orange-500",
-      bgColor: "bg-orange-50 dark:bg-orange-950",
-    },
-    {
-      icon: Smile,
-      title: t.benefits.benefit3.title,
-      description: t.benefits.benefit3.description,
-      color: "text-green-500",
-      bgColor: "bg-green-50 dark:bg-green-950",
-    },
-    {
-      icon: Music,
-      title: t.benefits.benefit4.title,
-      description: t.benefits.benefit4.description,
-      color: "text-blue-500",
-      bgColor: "bg-blue-50 dark:bg-blue-950",
-    },
-  ]
+    { icon: Heart, ...b.benefit1 },
+    { icon: Sun, ...b.benefit2 },
+    { icon: Smile, ...b.benefit3 },
+    { icon: Music, ...b.benefit4 },
+  ];
 
   return (
-    <section id="beneficios" className="py-20 px-4 bg-card/50">
-      <div className="container mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            {t.benefits.title}
+    <section id="beneficios" className="bg-primary text-primary-foreground">
+      <div className="grid lg:grid-cols-2">
+        <div className="relative aspect-[4/3] lg:aspect-auto">
+          <Image
+            src="/images/tableau/bachatamalaga19.webp"
+            alt={t.ui.gallery.alt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="px-4 py-14 md:px-10 lg:max-w-[36rem] lg:py-24">
+          <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            {b.title}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t.benefits.subtitle}
-          </p>
+          <p className="mt-3 text-lg text-white/90">{b.subtitle}</p>
+          <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+            {benefits.map(({ icon: Icon, title, description }) => (
+              <li key={title}>
+                <Icon className="h-7 w-7 text-[var(--sun)]" />
+                <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                <p className="mt-1.5 text-[0.95rem] text-white/90">
+                  {description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto">
-          {benefits.map((benefit, index) => (
-            <Card
-              key={index}
-              className="p-6 hover:shadow-2xl transition-all duration-300 hover:scale-105 border-2 hover:border-primary group"
-            >
-              {/* Icon with background */}
-              <div className={`mb-6 inline-flex p-4 rounded-2xl ${benefit.bgColor} group-hover:scale-110 transition-transform`}>
-                <benefit.icon className={`h-8 w-8 ${benefit.color}`} />
-              </div>
-
-              {/* Content */}
-              <h3 className="text-xl font-bold text-foreground mb-3">
-                {benefit.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {benefit.description}
-              </p>
-            </Card>
-          ))}
-        </div>
-
       </div>
     </section>
-  )
+  );
 }

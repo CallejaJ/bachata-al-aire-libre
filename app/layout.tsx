@@ -5,6 +5,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "../styles/globals.css";
 import WhatsAppWidget from "@/components/whatsapp-widget";
+import { CookieBanner } from "@/components/CookieBanner";
+import { Metricool } from "@/components/Metricool";
 
 // 🚀 OPTIMIZACIÓN: Solo cargar los pesos necesarios
 const poppins = Poppins({
@@ -72,9 +74,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: "google-site-verification-code",
   },
 };
 
@@ -155,14 +154,6 @@ export default function RootLayout({
         <meta name="geo.placename" content="Málaga" />
         <meta name="geo.position" content="36.7207;-4.4200" />
         <meta name="ICBM" content="36.7207, -4.4200" />
-
-        {/* Metricool - defer para no bloquear */}
-        <script
-          defer
-          dangerouslySetInnerHTML={{
-            __html: `function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"dcf4983526bc78ffa819bc82abe6eafa"})});`,
-          }}
-        />
       </head>
       <body
         className={`${poppins.variable} font-sans antialiased overflow-x-hidden`}
@@ -174,6 +165,8 @@ export default function RootLayout({
             message="Hola Carlos, me gustaría información sobre las clases de bachata al aire libre"
             companyName="Bachata al Aire Libre"
           />
+          <CookieBanner />
+          <Metricool />
           <Analytics />
         </LanguageProvider>
       </body>

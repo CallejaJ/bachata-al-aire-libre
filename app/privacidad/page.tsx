@@ -143,7 +143,7 @@ export default function PrivacidadPage() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-sm sm:text-base text-muted-foreground"
           >
-            {t.legal.lastUpdate}: 8 de noviembre de 2025
+            {t.legal.lastUpdate}: 31 de diciembre de 2026
           </motion.p>
         </div>
       </motion.section>
@@ -411,8 +411,8 @@ export default function PrivacidadPage() {
                       <li>Servicios de email marketing (si se ha suscrito)</li>
                       <li>Plataformas de pago (para procesar pagos)</li>
                       <li>
-                        Herramientas de análisis web (Google Analytics con IP
-                        anonimizada)
+                        Herramientas de análisis web: Metricool (solo si lo
+                        acepta) y Vercel Web Analytics (sin cookies)
                       </li>
                     </ul>
                   </div>

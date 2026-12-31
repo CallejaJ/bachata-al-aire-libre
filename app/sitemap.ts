@@ -1,67 +1,41 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { LANGS, withLang } from "@/lib/lang";
+
+const BASE_URL = "https://www.bachataalairelibre.com";
+
+/** Una entrada por idioma, cada una con enlaces a sus traducciones. */
+function translated(
+  path: string,
+  entry: Omit<MetadataRoute.Sitemap[number], "url" | "alternates">
+): MetadataRoute.Sitemap {
+  const languages = Object.fromEntries(
+    LANGS.map((lang) => [lang, `${BASE_URL}${withLang(path, lang)}`])
+  );
+  return LANGS.map((lang) => ({
+    ...entry,
+    url: languages[lang],
+    alternates: { languages },
+  }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://www.bachataalairelibre.com";
-
-  // Get all blog posts
   const posts = await getAllPosts();
-  const blogPosts = posts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
 
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    ...blogPosts,
-    {
-      url: `${baseUrl}/aviso-legal`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
+    { url: BASE_URL, changeFrequency: "weekly", priority: 1 },
+    ...translated("/blog", { changeFrequency: "weekly", priority: 0.9 }),
+    ...posts.flatMap((post) =>
+      translated(`/blog/${post.slug}`, {
+        lastModified: new Date(post.date),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      })
+    ),
+    ...["/aviso-legal", "/privacidad", "/cookies"].map((path) => ({
+      url: `${BASE_URL}${path}`,
+      changeFrequency: "yearly" as const,
       priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/privacidad`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/cookies`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/#como-funciona`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#beneficios`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#precios`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
+    })),
   ];
 }

@@ -9,20 +9,18 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#ef4444",
+    theme_color: "#005a9c",
     orientation: "portrait",
     icons: [
       {
-        src: "/icon.png",
+        src: "/favicon/android-chrome-192x192.png",
         sizes: "192x192",
         type: "image/png",
-        purpose: "maskable",
       },
       {
-        src: "/icon.png",
+        src: "/favicon/android-chrome-512x512.png",
         sizes: "512x512",
         type: "image/png",
-        purpose: "maskable",
       },
     ],
     categories: ["education", "lifestyle", "entertainment"],

@@ -3,16 +3,19 @@
 import { useLanguage } from "./LanguageProvider";
 import { Mail, Phone, MapPin } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { withLang } from "@/lib/lang";
+import { CookieSettingsButton } from "./CookieBanner";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
-    <footer className="bg-primary text-primary-foreground py-8 px-6 md:px-12">
-      <div className="container mx-auto max-w-screen-xl">
-        <div className="grid gap-12 md:grid-cols-5 md:items-start">
+    <footer className="bg-[var(--night)] px-4 pb-24 pt-12 text-white md:px-6 md:pb-10">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[auto_1.2fr_1.3fr_0.9fr_1fr] md:items-start">
           {/* Logo */}
-          <div className="flex flex-col items-center justify-center">
+          <div className="hidden lg:block">
             <Image
               src="/logo/logo-trans.png"
               alt="Bachata al Aire Libre"
@@ -27,7 +30,7 @@ export function Footer() {
             <h3 className="text-lg md:text-xl font-bold mb-2">
               {t.footer.title}
             </h3>
-            <p className="text-sm opacity-80 leading-relaxed">
+            <p className="text-sm opacity-90 leading-relaxed">
               {t.footer.description}
             </p>
           </div>
@@ -42,7 +45,7 @@ export function Footer() {
                 <Mail className="h-4 w-4 flex-shrink-0 opacity-70 mt-0.5" />
                 <a
                   href="mailto:bachataalairelibremalaga@gmail.com"
-                  className="text-sm hover:underline opacity-80 hover:opacity-100 break-all"
+                  className="text-sm hover:underline opacity-90 hover:opacity-100"
                 >
                   bachataalairelibre
                   <wbr />
@@ -51,11 +54,13 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 flex-shrink-0 opacity-70" />
-                <span className="text-sm opacity-80">+34 698 50 16 76</span>
+                <a href="tel:+34698501676" className="text-sm opacity-90 hover:underline hover:opacity-100">
+                  +34 698 50 16 76
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 flex-shrink-0 opacity-70" />
-                <span className="text-sm opacity-80">Málaga, Spain</span>
+                <span className="text-sm opacity-90">Calle Alcazabilla, 1, Málaga</span>
               </div>
             </div>
           </div>
@@ -63,7 +68,7 @@ export function Footer() {
           {/* Social Links */}
           <div className="text-left">
             <h4 className="mb-3 text-base md:text-lg font-semibold opacity-90">
-              Social Media
+              {t.ui.social}
             </h4>
             <div className="flex gap-3">
               <a
@@ -121,44 +126,47 @@ export function Footer() {
             </h4>
             <div className="space-y-2">
               <div>
-                <a
-                  href="/blog"
-                  className="text-sm hover:underline opacity-80 hover:opacity-100 transition-opacity"
+                <Link
+                  href={withLang("/blog", language)}
+                  className="text-sm hover:underline opacity-90 hover:opacity-100 transition-opacity"
                 >
                   {t.footer.blog}
-                </a>
+                </Link>
               </div>
               <div>
-                <a
+                <Link
                   href="/aviso-legal"
-                  className="text-sm hover:underline opacity-80 hover:opacity-100 transition-opacity"
+                  className="text-sm hover:underline opacity-90 hover:opacity-100 transition-opacity"
                 >
                   {t.legal.legalNotice}
-                </a>
+                </Link>
               </div>
               <div>
-                <a
+                <Link
                   href="/privacidad"
-                  className="text-sm hover:underline opacity-80 hover:opacity-100 transition-opacity"
+                  className="text-sm hover:underline opacity-90 hover:opacity-100 transition-opacity"
                 >
                   {t.legal.privacy}
-                </a>
+                </Link>
               </div>
               <div>
-                <a
+                <Link
                   href="/cookies"
-                  className="text-sm hover:underline opacity-80 hover:opacity-100 transition-opacity"
+                  className="text-sm hover:underline opacity-90 hover:opacity-100 transition-opacity"
                 >
                   {t.legal.cookies}
-                </a>
+                </Link>
+              </div>
+              <div>
+                <CookieSettingsButton className="text-left text-sm hover:underline opacity-90 hover:opacity-100 transition-opacity" />
               </div>
             </div>
           </div>
         </div>
 
         <div className="mt-6 border-t border-primary-foreground/20 pt-6 text-center">
-          <p className="text-sm opacity-80">
-            © 2025 Bachata al Aire Libre - Carlos Yépez. {t.footer.rights}
+          <p className="text-sm opacity-90">
+            © {new Date().getFullYear()} Bachata al Aire Libre - Carlos Yépez. {t.footer.rights}
           </p>
         </div>
       </div>

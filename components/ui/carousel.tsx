@@ -95,6 +95,7 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- código de shadcn/ui: lee el estado inicial de Embla
     onSelect(api)
     api.on('reInit', onSelect)
     api.on('select', onSelect)

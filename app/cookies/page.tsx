@@ -138,7 +138,7 @@ export default function CookiesPolicyPage() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-sm sm:text-base text-muted-foreground"
           >
-            {t.legal.lastUpdate}: 8 de noviembre de 2025
+            {t.legal.lastUpdate}: 31 de diciembre de 2026
           </motion.p>
         </div>
       </motion.section>
@@ -250,13 +250,11 @@ export default function CookiesPolicyPage() {
                       </p>
                       <ul className="list-disc list-inside space-y-1.5 ml-2 sm:ml-4">
                         <li>Permiten la navegación por el sitio</li>
-                        <li>Gestionan el acceso a áreas restringidas</li>
-                        <li>Recuerdan elementos del carrito de compra</li>
-                        <li>Garantizan la seguridad de la navegación</li>
+                        <li>Guardan su decisión sobre las cookies</li>
                       </ul>
                       <p className="mt-2">
-                        <strong>Duración:</strong> Sesión (se eliminan al cerrar
-                        el navegador)
+                        <strong>Duración:</strong> 12 meses. Se guarda en el
+                        almacenamiento local de su navegador.
                       </p>
                     </div>
 
@@ -270,11 +268,10 @@ export default function CookiesPolicyPage() {
                       </p>
                       <ul className="list-disc list-inside space-y-1.5 ml-2 sm:ml-4">
                         <li>Idioma seleccionado</li>
-                        <li>Configuración de visualización</li>
-                        <li>Preferencias de usuario</li>
                       </ul>
                       <p className="mt-2">
-                        <strong>Duración:</strong> Hasta 12 meses
+                        <strong>Duración:</strong> Hasta que borre los datos del
+                        navegador. Se guarda en el almacenamiento local.
                       </p>
                     </div>
 
@@ -283,8 +280,8 @@ export default function CookiesPolicyPage() {
                         2.3 Cookies Analíticas o de Medición
                       </p>
                       <p className="mb-2">
-                        Nos ayudan a entender cómo los visitantes interactúan
-                        con el sitio web:
+                        Solo se activan si las acepta. Nos ayudan a entender
+                        cómo se utiliza el sitio web:
                       </p>
                       <ul className="list-disc list-inside space-y-1.5 ml-2 sm:ml-4">
                         <li>Número de visitantes</li>
@@ -292,30 +289,6 @@ export default function CookiesPolicyPage() {
                         <li>Tiempo de permanencia</li>
                         <li>Origen del tráfico</li>
                       </ul>
-                      <p className="mt-2">
-                        <strong>Duración:</strong> Hasta 24 meses
-                      </p>
-                      <p className="mt-1 text-muted-foreground italic">
-                        Nota: La información se recopila de forma agregada y
-                        anónima.
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="font-semibold mb-2">
-                        2.4 Cookies Publicitarias o de Marketing
-                      </p>
-                      <p className="mb-2">
-                        Solo se utilizan con su consentimiento explícito:
-                      </p>
-                      <ul className="list-disc list-inside space-y-1.5 ml-2 sm:ml-4">
-                        <li>Mostrar anuncios relevantes</li>
-                        <li>Limitar el número de veces que ve un anuncio</li>
-                        <li>Medir la efectividad de las campañas</li>
-                      </ul>
-                      <p className="mt-2">
-                        <strong>Duración:</strong> Hasta 12 meses
-                      </p>
                     </div>
                   </div>
                 </AccordionSection>
@@ -336,66 +309,47 @@ export default function CookiesPolicyPage() {
                     </p>
 
                     <div>
-                      <p className="font-semibold mb-2">3.1 Google Analytics</p>
-                      <ul className="list-none space-y-1.5 ml-2 sm:ml-4">
-                        <li>
-                          <strong>Propósito:</strong> Análisis del tráfico web
-                        </li>
-                        <li>
-                          <strong>Información:</strong> Dirección IP
-                          anonimizada, páginas visitadas, tiempo de navegación
-                        </li>
-                        <li>
-                          <strong>Más información:</strong>{" "}
-                          <a
-                            href="https://policies.google.com/privacy"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-primary hover:underline"
-                          >
-                            Política de Privacidad de Google
-                          </a>
-                        </li>
-                        <li>
-                          <strong>Desactivar:</strong>{" "}
-                          <a
-                            href="https://tools.google.com/dlpage/gaoptout"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-primary hover:underline"
-                          >
-                            Complemento de inhabilitación de Google Analytics
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div>
-                      <p className="font-semibold mb-2">3.2 Redes Sociales</p>
+                      <p className="font-semibold mb-2">3.1 Metricool</p>
                       <p>
-                        Nuestro sitio incluye botones de redes sociales
-                        (Facebook, Instagram, TikTok) que pueden instalar
-                        cookies para:
+                        Estadísticas de uso del sitio web. Solo se carga si
+                        acepta las cookies analíticas.
                       </p>
-                      <ul className="list-disc list-inside space-y-1.5 ml-2 sm:ml-4 mt-2">
-                        <li>Permitir compartir contenido</li>
-                        <li>Mostrar contenido social integrado</li>
-                        <li>Analizar el uso de funciones sociales</li>
-                      </ul>
                     </div>
 
                     <div>
-                      <p className="font-semibold mb-2">3.3 Metricool</p>
-                      <ul className="list-none space-y-1.5 ml-2 sm:ml-4">
-                        <li>
-                          <strong>Propósito:</strong> Análisis y estadísticas
-                          web
-                        </li>
-                        <li>
-                          <strong>Información:</strong> Datos de navegación y
-                          comportamiento
-                        </li>
-                      </ul>
+                      <p className="font-semibold mb-2">3.2 Google Maps</p>
+                      <p>
+                        Mapa del punto de encuentro. Solo se carga cuando pulsa
+                        el botón para mostrarlo. Más información en la{" "}
+                        <a
+                          href="https://policies.google.com/privacy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary hover:underline"
+                        >
+                          Política de Privacidad de Google
+                        </a>
+                        .
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="font-semibold mb-2">
+                        3.3 Vercel Web Analytics
+                      </p>
+                      <p>
+                        Recuento agregado de visitas de nuestro proveedor de
+                        alojamiento. No utiliza cookies.
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="font-semibold mb-2">3.4 Redes sociales</p>
+                      <p>
+                        Los iconos de Facebook, Instagram y TikTok son enlaces
+                        y no instalan cookies en este sitio. Al abrirlos se
+                        aplican las políticas de cada red social.
+                      </p>
                     </div>
                   </div>
                 </AccordionSection>
@@ -419,10 +373,9 @@ export default function CookiesPolicyPage() {
                         banner de cookies donde puede:
                       </p>
                       <ul className="list-disc list-inside space-y-1.5 ml-2 sm:ml-4">
-                        <li>Aceptar todas las cookies</li>
-                        <li>Rechazar cookies no esenciales</li>
-                        <li>Personalizar sus preferencias</li>
-                        <li>Obtener más información sobre cada tipo</li>
+                        <li>Aceptar las cookies analíticas</li>
+                        <li>Rechazarlas</li>
+                        <li>Consultar esta política</li>
                       </ul>
                     </div>
 
@@ -458,9 +411,8 @@ export default function CookiesPolicyPage() {
                         4.3 Modificar Preferencias
                       </p>
                       <p>
-                        Puede cambiar sus preferencias de cookies en cualquier
-                        momento desde el pie de página de nuestro sitio web o
-                        contactándonos directamente.
+                        Puede cambiar su decisión en cualquier momento con el
+                        enlace «Configurar cookies» del pie de página.
                       </p>
                     </div>
                   </div>
@@ -482,14 +434,8 @@ export default function CookiesPolicyPage() {
                     </p>
                     <ul className="list-disc list-inside space-y-1.5 sm:space-y-2 ml-2 sm:ml-4">
                       <li>Podrá seguir navegando por el sitio web</li>
-                      <li>
-                        Algunas funcionalidades pueden no estar disponibles
-                      </li>
-                      <li>
-                        La experiencia de usuario puede ser menos personalizada
-                      </li>
-                      <li>No podremos recordar sus preferencias</li>
-                      <li>Los análisis de uso serán menos precisos</li>
+                      <li>Todas las funciones seguirán disponibles</li>
+                      <li>Su visita no contará en las estadísticas de Metricool</li>
                     </ul>
                     <p className="mt-3 text-muted-foreground italic">
                       Nota: Las cookies técnicas necesarias no pueden ser

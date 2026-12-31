@@ -28,3 +28,6 @@ next-env.d.ts
 
 # Ignore hero source images
 hero-src/
+# playwright
+/test-results/
+/playwright-report/
