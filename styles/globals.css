@@ -135,6 +135,13 @@
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
   }
+  /* Con el menú del móvil abierto, la página de detrás no se desplaza */
+  @media (max-width: 1023px) {
+    html:has([data-mobile-menu]),
+    html:has([data-mobile-menu]) body {
+      overflow: hidden;
+    }
+  }
   :focus-visible {
     outline: 3px solid var(--sun);
     outline-offset: 2px;
