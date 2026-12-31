@@ -5,6 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, Clock, Tag } from "lucide-react";
 import { Metadata } from "next";
+import { SyncLanguage } from "@/components/LanguageProvider";
+import { parseLang, withLang } from "@/lib/lang";
 import { blogAlternates } from "@/lib/seo";
 
 const baseMetadata: Metadata = {
@@ -72,29 +74,37 @@ const blogUI = {
   },
 } as const;
 
-type SupportedLang = keyof typeof blogUI;
-
 interface BlogPageProps {
-  searchParams: Promise<{ tag?: string; lang?: string }>;
+  searchParams: Promise<{ tag?: string | string[]; lang?: string | string[] }>;
 }
 
 // Las vistas filtradas por ?tag= apuntan al listado completo de su idioma.
 export async function generateMetadata({
   searchParams,
 }: BlogPageProps): Promise<Metadata> {
-  const { lang } = await searchParams;
-  return { ...baseMetadata, alternates: blogAlternates("/blog", lang) };
+  const lang = parseLang((await searchParams).lang);
+  const alternates = blogAlternates("/blog", lang);
+  if (lang === "es") return { ...baseMetadata, alternates };
+
+  const title = `${blogUI[lang].title} | Bachata al Aire Libre`;
+  const description = blogUI[lang].subtitle;
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: { title, description, type: "website" },
+  };
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   const params = await searchParams;
-  const lang = (params.lang as SupportedLang) ?? "es";
-  const ui = blogUI[lang] ?? blogUI.es;
+  const lang = parseLang(params.lang);
+  const ui = blogUI[lang];
 
   const posts = await getAllPosts(lang);
   const tags = await getAllTags(lang);
 
-  const activeTag = params.tag || "";
+  const activeTag = typeof params.tag === "string" ? params.tag : "";
 
   const filteredPosts = activeTag
     ? posts.filter((post) =>
@@ -102,36 +112,35 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       )
     : posts;
 
-  const featuredImage = "/logo/logo-trans.png";
-
-  const langParam = lang !== "es" ? `?lang=${lang}` : "";
+  const blogHref = withLang("/blog", lang);
   const tagPrefix = lang !== "es" ? `?lang=${lang}&tag=` : `?tag=`;
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div lang={lang} className="min-h-screen bg-background flex flex-col">
+      <SyncLanguage lang={lang} remember={params.lang === lang} />
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-6 md:px-12 lg:px-16 xl:px-20 bg-gradient-to-b from-background to-card/30">
+      <section className="pt-28 pb-6 px-6 md:px-12 lg:px-16 xl:px-20 bg-gradient-to-b from-background to-card/30">
         <div className="container mx-auto max-w-7xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-center">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4">
             {ui.title}
           </h1>
-          <p className="text-lg sm:text-xl text-muted-foreground text-center max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl">
             {ui.subtitle}
           </p>
 
           {/* Tags Filter */}
           {tags.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-2 justify-center">
+            <div className="-mx-6 mt-8 flex gap-2 overflow-x-auto px-6 pb-2 md:mx-0 md:flex-wrap md:px-0">
               <Link
-                href={`/blog${langParam}`}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
+                href={blogHref}
+                className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
                   activeTag === ""
                     ? "bg-primary text-primary-foreground border-primary shadow"
                     : "bg-card border-border text-foreground hover:bg-primary/10 hover:border-primary"
                 }`}
-                style={{ minWidth: 90, textAlign: "center" }}
+                
               >
                 {ui.all}
               </Link>
@@ -139,12 +148,12 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                 <Link
                   key={tag}
                   href={`/blog${tagPrefix}${encodeURIComponent(tag.toLowerCase())}`}
-                  className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+                  className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
                     activeTag.toLowerCase() === tag.toLowerCase()
                       ? "bg-primary text-primary-foreground border-primary shadow"
                       : "bg-card border-border text-foreground hover:bg-primary/10 hover:border-primary"
                   }`}
-                  style={{ minWidth: 90, textAlign: "center" }}
+                  
                 >
                   {tag}
                 </Link>
@@ -167,7 +176,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               </p>
               {activeTag && (
                 <Link
-                  href={`/blog${langParam}`}
+                  href={blogHref}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors"
                 >
                   {ui.seeAll}
@@ -181,15 +190,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   key={post.slug}
                   className="group bg-card border border-border rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300"
                 >
-                  <Link href={`/blog/${post.slug}${langParam}`}>
-                    {/* Logo con filtro azul */}
-                    <div className="relative w-full h-32 md:h-40 bg-muted flex items-center justify-center overflow-hidden">
+                  <Link href={withLang(`/blog/${post.slug}`, lang)}>
+                    <div className="relative aspect-[3/2] bg-muted overflow-hidden">
                       <Image
-                        src={post.image || featuredImage}
-                        alt={post.title}
+                        src={post.image}
+                        alt=""
                         fill
-                        className="object-contain filter-blue group-hover:scale-105 transition-transform duration-300"
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                     </div>
 

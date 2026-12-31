@@ -202,8 +202,8 @@ export default function AvisoLegalPage() {
                   className="text-sm sm:text-base text-muted-foreground leading-relaxed"
                 >
                   El presente Aviso Legal regula el uso del sitio web de Bachata
-                  al Aire Libre, propiedad de Carlos Yépez (en adelante, "el
-                  titular", "nosotros" o "nuestro").
+                  al Aire Libre, propiedad de Carlos Yépez (en adelante, &quot;el
+                  titular&quot;, &quot;nosotros&quot; o &quot;nuestro&quot;).
                 </motion.p>
 
                 {/* Section 1 */}

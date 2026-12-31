@@ -1,8 +1,16 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
-
-type Language = "en" | "de" | "fr" | "es";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { parseLang, type Lang } from "@/lib/lang";
+import { createStoredValue, useStoredValue } from "@/lib/stored-value";
+import { uiStrings } from "@/lib/ui-strings";
 
 interface Translations {
   hero: {
@@ -113,7 +121,7 @@ interface Translations {
   };
 }
 
-const translations: Record<Language, Translations> = {
+const translations: Record<Lang, Translations> = {
   en: {
     hero: {
       metaTitle: "Bachata Outdoors in Malaga",
@@ -379,7 +387,7 @@ const translations: Record<Language, Translations> = {
     pricing: {
       title: "Preise",
       subtitle: "Wählen Sie die perfekte Option für Sie",
-      individual: "Einzelperson",
+      individual: "Gruppen-Workshop",
       private: "Privatunterricht",
       privateDesc: "Personalisierte Sitzung",
       perPerson: "pro Person",
@@ -587,7 +595,7 @@ const translations: Record<Language, Translations> = {
     pricing: {
       title: "Tarifs",
       subtitle: "Choisissez l'option parfaite pour vous",
-      individual: "Individuel",
+      individual: "Cours collectif",
       private: "Cours Privé",
       privateDesc: "Session personnalisée",
       perPerson: "par personne",
@@ -943,22 +951,40 @@ const translations: Record<Language, Translations> = {
 };
 
 interface LanguageContextType {
-  language: Language;
-  setLanguage: (lang: Language) => void;
-  t: Translations;
+  language: Lang;
+  setLanguage: (lang: Lang) => void;
+  /** Idioma que impone la página actual (el blog lo toma de la URL). */
+  setPageLanguage: (lang: Lang | null) => void;
+  t: Translations & { ui: (typeof uiStrings)[Lang] };
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined
 );
 
+const storedLanguage = createStoredValue("language");
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("es");
+  const [pageLanguage, setPageLanguage] = useState<Lang | null>(null);
+  const saved = useStoredValue(storedLanguage);
+  const language = pageLanguage ?? parseLang(saved);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const value = useMemo(
+    () => ({
+      language,
+      setLanguage: storedLanguage.set,
+      setPageLanguage,
+      t: { ...translations[language], ui: uiStrings[language] },
+    }),
+    [language]
+  );
 
   return (
-    <LanguageContext.Provider
-      value={{ language, setLanguage, t: translations[language] }}
-    >
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );
@@ -970,4 +996,26 @@ export function useLanguage() {
     throw new Error("useLanguage must be used within LanguageProvider");
   }
   return context;
+}
+
+/**
+ * Alinea el menú y el pie con el idioma del artículo que se está leyendo.
+ * Si la URL lo pide de forma explícita, también lo recuerda para otras páginas.
+ */
+export function SyncLanguage({
+  lang,
+  remember,
+}: {
+  lang: Lang;
+  remember: boolean;
+}) {
+  const { setPageLanguage } = useLanguage();
+
+  useEffect(() => {
+    setPageLanguage(lang);
+    if (remember) storedLanguage.set(lang);
+    return () => setPageLanguage(null);
+  }, [lang, remember, setPageLanguage]);
+
+  return null;
 }

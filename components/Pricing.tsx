@@ -1,151 +1,98 @@
 "use client";
 
-import { useLanguage } from "./LanguageProvider";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
-import { Button } from "./ui/button";
 import { Check } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
+import { SectionHeading } from "./SectionHeading";
+
+const WHATSAPP = "https://wa.me/34698501676?text=";
 
 export function Pricing() {
   const { t } = useLanguage();
+  const p = t.pricing;
+
+  const plans = [
+    {
+      name: p.individual,
+      price: "10 €",
+      note: t.ui.pricing.perPerson,
+      highlight: p.freePartner,
+      features: p.features,
+      message: "Hola Carlos, me interesa el taller-clase grupal de bachata",
+      featured: true,
+    },
+    {
+      name: p.private,
+      price: "25 €",
+      note: p.privateDesc,
+      highlight: p.privatePromo,
+      features: p.privateFeatures,
+      message: "Hola Carlos, me interesa la clase privada de bachata",
+      featured: false,
+    },
+  ];
 
   return (
-    <section id="pricing" className="bg-background py-20 px-4">
-      <div className="container mx-auto">
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-balance font-bold text-foreground text-4xl md:text-5xl">
-            {t.pricing.title}
-          </h2>
-          <p className="text-balance text-muted-foreground text-xl">
-            {t.pricing.subtitle}
-          </p>
-        </div>
-
-        <div className="mx-auto grid max-w-5xl items-stretch gap-8 md:grid-cols-2">
-          {/* ---------- Taller-Clase Grupal (destacada) ---------- */}
-          <Card className="relative flex flex-col overflow-hidden rounded-2xl border-0 text-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.35)] ring-2 ring-secondary/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-10px_oklch(0.65_0.18_60/0.55)]">
-            {/* Fondo: degradado atardecer de marca */}
-            <div className="absolute inset-0 z-0 bg-gradient-to-br from-[oklch(0.34_0.13_255)] via-[oklch(0.46_0.18_35)] to-[oklch(0.58_0.18_55)]" />
-            <div className="absolute inset-0 z-0 bg-black/15" />
-
-            <CardHeader className="relative z-10 pt-8 text-center">
-              <CardTitle className="text-3xl font-bold text-white drop-shadow-lg">
-                {t.pricing.individual}
-              </CardTitle>
-            </CardHeader>
-
-            <CardContent className="relative z-10 flex-grow">
-              <div className="mb-1 text-center">
-                <span className="text-6xl font-extrabold text-white drop-shadow-lg">
-                  €10
-                </span>
-              </div>
-              <p className="mb-6 text-center text-sm font-medium text-white/85 drop-shadow">
-                ≈ 5€ por persona con tu pareja
+    <section id="pricing" className="px-4 py-16 md:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading title={p.title} subtitle={p.subtitle} />
+        <div className="grid gap-6 md:grid-cols-2">
+          {plans.map((plan) => (
+            <article
+              key={plan.name}
+              className={`flex flex-col rounded-2xl p-6 md:p-9 ${
+                plan.featured
+                  ? "bg-[var(--night)] text-white"
+                  : "border border-border bg-card"
+              }`}
+            >
+              <h3 className="text-xl font-semibold">{plan.name}</h3>
+              <p className="mt-4 text-6xl font-bold tracking-tight">
+                {plan.price}
               </p>
-
-              <div className="mb-5 rounded-lg bg-white/95 py-2.5 px-3 text-center shadow-sm backdrop-blur-sm">
-                <span className="font-semibold text-foreground">
-                  + {t.pricing.freePartner}
-                </span>
-              </div>
-
-              <ul className="space-y-3">
-                {t.pricing.features.map((feature, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-secondary/90 shadow">
-                      <Check className="h-4 w-4 text-secondary-foreground" />
-                    </span>
-                    <span className="text-white drop-shadow-md">{feature}</span>
+              <p
+                className={`mt-2 ${
+                  plan.featured ? "text-white/85" : "text-muted-foreground"
+                }`}
+              >
+                {plan.note}
+              </p>
+              <p
+                className={`mt-6 rounded-lg px-4 py-3 font-semibold ${
+                  plan.featured
+                    ? "bg-white/10 text-[var(--sun)]"
+                    : "bg-primary/10 text-primary"
+                }`}
+              >
+                {plan.highlight}
+              </p>
+              <ul className="mb-8 mt-6 space-y-3">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex gap-3">
+                    <Check
+                      className={`mt-0.5 h-5 w-5 shrink-0 ${
+                        plan.featured ? "text-[var(--sun)]" : "text-primary"
+                      }`}
+                    />
+                    {feature}
                   </li>
                 ))}
               </ul>
-            </CardContent>
-
-            <CardFooter className="relative z-10 flex-col gap-2">
-              <Button
-                asChild
-                className="w-full bg-secondary py-6 text-lg font-bold text-secondary-foreground shadow-md transition hover:scale-[1.02] hover:bg-secondary/90 hover:shadow-lg"
+              <a
+                href={`${WHATSAPP}${encodeURIComponent(plan.message)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-auto rounded-lg px-6 py-4 text-center text-lg font-semibold transition-colors ${
+                  plan.featured
+                    ? "bg-[var(--sun)] text-[var(--night)] hover:bg-[var(--sun-hover)]"
+                    : "bg-primary text-primary-foreground hover:bg-primary/90"
+                }`}
               >
-                <a
-                  href="https://wa.me/34698501676?text=Hola%20Carlos%2C%20me%20interesa%20el%20taller-clase%20grupal%20de%20bachata"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t.pricing.cta}
-                </a>
-              </Button>
-              <p className="text-center text-xs text-white/75">
-                Sin compromiso · Reserva por WhatsApp
-              </p>
-            </CardFooter>
-          </Card>
-
-          {/* ---------- Clase Privada ---------- */}
-          <Card className="relative flex flex-col overflow-hidden rounded-2xl border-0 text-white shadow-[0_8px_30px_rgba(0,0,0,0.2)] ring-2 ring-[oklch(0.62_0.16_320)]/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(0,0,0,0.28)]">
-            {/* Fondo: degradado noche elegante (índigo -> violeta -> magenta) */}
-            <div className="absolute inset-0 z-0 bg-gradient-to-br from-[oklch(0.28_0.12_268)] via-[oklch(0.34_0.15_298)] to-[oklch(0.42_0.14_330)]" />
-            <div className="absolute inset-0 z-0 bg-black/10" />
-
-            <CardHeader className="relative z-10 pt-8 text-center">
-              <CardTitle className="text-3xl font-bold text-white drop-shadow-lg">
-                {t.pricing.private}
-              </CardTitle>
-            </CardHeader>
-
-            <CardContent className="relative z-10 flex-grow">
-              <div className="mb-6 text-center">
-                <span className="text-6xl font-extrabold text-white drop-shadow-lg">
-                  €25
-                </span>
-                <span className="text-xl text-white/85 drop-shadow-md">
-                  {" "}
-                  {t.pricing.perHour}
-                </span>
-              </div>
-
-              <div className="mb-5 rounded-lg bg-white/95 py-2.5 px-3 text-center shadow-sm backdrop-blur-sm">
-                <span className="font-semibold text-foreground">
-                  {t.pricing.privatePromo}
-                </span>
-              </div>
-
-              <ul className="space-y-3">
-                {t.pricing.privateFeatures.map((feature, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-white/20 shadow">
-                      <Check className="h-4 w-4 text-white" />
-                    </span>
-                    <span className="text-white drop-shadow-md">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-
-            <CardFooter className="relative z-10 flex-col gap-2">
-              <Button
-                asChild
-                className="w-full bg-primary py-6 text-lg font-semibold text-primary-foreground shadow-md transition hover:scale-[1.02] hover:bg-primary/90 hover:shadow-lg"
-              >
-                <a
-                  href="https://wa.me/34698501676?text=Hola%20Carlos%2C%20me%20interesa%20la%20clase%20privada%20de%20bachata"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t.pricing.cta}
-                </a>
-              </Button>
-              <p className="text-center text-xs text-white/75">
-                Sin compromiso · Reserva por WhatsApp
-              </p>
-            </CardFooter>
-          </Card>
+                {p.cta}
+              </a>
+            </article>
+          ))}
         </div>
+        <p className="mt-5 text-muted-foreground">{t.ui.pricing.noCommitment}</p>
       </div>
     </section>
   );

@@ -2,10 +2,6 @@
 
 @import "tw-animate-css";
 
-.filter-blue {
-  filter: brightness(0) saturate(100%) invert(18%) sepia(98%) saturate(747%)
-    hue-rotate(180deg) brightness(90%) contrast(90%);
-}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -36,6 +32,9 @@
   --chart-4: oklch(0.5 0.17 240);
   --chart-5: oklch(0.6 0.16 50);
   --radius: 0.5rem;
+  --night: oklch(0.25 0.075 250); /* Azul noche: cabecera, portada y tarifa destacada */
+  --sun: oklch(0.82 0.165 80); /* Amarillo de la marca: botones principales */
+  --sun-hover: oklch(0.87 0.15 85);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -132,6 +131,26 @@
     overflow-x: hidden;
     max-width: 100vw;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
@@ -200,7 +219,3 @@
   }
 }
 
-.filter-blue {
-  filter: brightness(0) saturate(100%) invert(18%) sepia(98%) saturate(747%)
-    hue-rotate(180deg) brightness(90%) contrast(90%);
-}

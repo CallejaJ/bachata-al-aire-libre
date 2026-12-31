@@ -1,298 +1,96 @@
 "use client";
 
-import { useLanguage } from "./LanguageProvider";
-import Image from "next/image";
-import { useState } from "react";
 import { X } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
+import { SectionHeading } from "./SectionHeading";
+import { Button } from "./ui/button";
 
-interface Photo {
-  id: string;
-  src: string;
-  alt: string;
-  rotation: number;
-}
+// Las primeras se ven siempre; el resto, al pulsar "Ver todas las fotos".
+const FEATURED = [19, 14, 30, 24, 15, 28, 13, 25];
+const REST = Array.from({ length: 31 }, (_, i) => i + 1).filter(
+  (n) => !FEATURED.includes(n)
+);
+const ROTATIONS = [-2, 1.5, -1, 2, 1, -1.5, 2, -1];
+
+const photoSrc = (n: number) =>
+  `/images/tableau/bachatamalaga${n === 1 ? "" : n}.webp`;
 
 export function Tableau() {
   const { t } = useLanguage();
-  const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const [selected, setSelected] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const photos = showAll ? [...FEATURED, ...REST] : FEATURED;
 
-  const photos: Photo[] = [
-    {
-      id: "1",
-      src: "/images/tableau/bachatamalaga.webp",
-      alt: "Bachata Málaga 1",
-      rotation: -3,
-    },
-    {
-      id: "2",
-      src: "/images/tableau/bachatamalaga2.webp",
-      alt: "Bachata Málaga 2",
-      rotation: 2,
-    },
-    {
-      id: "3",
-      src: "/images/tableau/bachatamalaga3.webp",
-      alt: "Bachata Málaga 3",
-      rotation: -4,
-    },
-    {
-      id: "4",
-      src: "/images/tableau/bachatamalaga4.webp",
-      alt: "Bachata Málaga 4",
-      rotation: 3,
-    },
-    // Nuevas imágenes añadidas
-    {
-      id: "5",
-      src: "/images/tableau/bachatamalaga5.webp",
-      alt: "Bachata Málaga 5",
-      rotation: -2,
-    },
-    {
-      id: "6",
-      src: "/images/tableau/bachatamalaga6.webp",
-      alt: "Bachata Málaga 6",
-      rotation: 2,
-    },
-    {
-      id: "7",
-      src: "/images/tableau/bachatamalaga7.webp",
-      alt: "Bachata Málaga 7",
-      rotation: -3,
-    },
-    {
-      id: "8",
-      src: "/images/tableau/bachatamalaga8.webp",
-      alt: "Bachata Málaga 8",
-      rotation: 3,
-    },
-    {
-      id: "9",
-      src: "/images/tableau/bachatamalaga9.webp",
-      alt: "Bachata Málaga 9",
-      rotation: 0,
-    },
-    // 3 nuevas imágenes PNG añadidas
-    {
-      id: "10",
-      src: "/images/tableau/bachatamalaga10.webp",
-      alt: "Bachata Málaga 10",
-      rotation: -2,
-    },
-    {
-      id: "11",
-      src: "/images/tableau/bachatamalaga11.webp",
-      alt: "Bachata Málaga 11",
-      rotation: 2,
-    },
-    {
-      id: "12",
-      src: "/images/tableau/bachatamalaga12.webp",
-      alt: "Bachata Málaga 12",
-      rotation: 1,
-    },
-    // Nuevas imágenes 13-17 añadidas
-    {
-      id: "13",
-      src: "/images/tableau/bachatamalaga13.webp",
-      alt: "Bachata Málaga 13",
-      rotation: -2,
-    },
-    {
-      id: "14",
-      src: "/images/tableau/bachatamalaga14.webp",
-      alt: "Bachata Málaga 14",
-      rotation: 3,
-    },
-    {
-      id: "15",
-      src: "/images/tableau/bachatamalaga15.webp",
-      alt: "Bachata Málaga 15",
-      rotation: -1,
-    },
-    {
-      id: "16",
-      src: "/images/tableau/bachatamalaga16.webp",
-      alt: "Bachata Málaga 16",
-      rotation: 2,
-    },
-    {
-      id: "17",
-      src: "/images/tableau/bachatamalaga17.webp",
-      alt: "Bachata Málaga 17",
-      rotation: -3,
-    },
-    {
-      id: "18",
-      src: "/images/tableau/bachatamalaga18.webp",
-      alt: "Bachata Málaga 18",
-      rotation: 2,
-    },
-    {
-      id: "19",
-      src: "/images/tableau/bachatamalaga19.webp",
-      alt: "Bachata Málaga 19",
-      rotation: -1,
-    },
-    {
-      id: "20",
-      src: "/images/tableau/bachatamalaga20.webp",
-      alt: "Bachata Málaga 20",
-      rotation: 3,
-    },
-    {
-      id: "21",
-      src: "/images/tableau/bachatamalaga21.webp",
-      alt: "Bachata Málaga 21",
-      rotation: -2,
-    },
-    {
-      id: "22",
-      src: "/images/tableau/bachatamalaga22.webp",
-      alt: "Bachata Málaga 22",
-      rotation: 2,
-    },
-    {
-      id: "23",
-      src: "/images/tableau/bachatamalaga23.webp",
-      alt: "Bachata Málaga 23",
-      rotation: -3,
-    },
-    {
-      id: "24",
-      src: "/images/tableau/bachatamalaga24.webp",
-      alt: "Bachata Málaga 24",
-      rotation: 1,
-    },
-    {
-      id: "25",
-      src: "/images/tableau/bachatamalaga25.webp",
-      alt: "Bachata Málaga 25",
-      rotation: -2,
-    },
-    {
-      id: "26",
-      src: "/images/tableau/bachatamalaga26.webp",
-      alt: "Bachata Málaga 26",
-      rotation: 3,
-    },
-    {
-      id: "27",
-      src: "/images/tableau/bachatamalaga27.webp",
-      alt: "Bachata Málaga 27",
-      rotation: -1,
-    },
-    {
-      id: "28",
-      src: "/images/tableau/bachatamalaga28.webp",
-      alt: "Bachata Málaga 28",
-      rotation: 2,
-    },
-    {
-      id: "29",
-      src: "/images/tableau/bachatamalaga29.webp",
-      alt: "Bachata Málaga 29",
-      rotation: -3,
-    },
-    {
-      id: "30",
-      src: "/images/tableau/bachatamalaga30.webp",
-      alt: "Bachata Málaga 30",
-      rotation: 1,
-    },
-    {
-      id: "31",
-      src: "/images/tableau/bachatamalaga31.webp",
-      alt: "Bachata Málaga 31",
-      rotation: -2,
-    },
-  ];
+  useEffect(() => {
+    if (selected !== null) dialogRef.current?.showModal();
+  }, [selected]);
 
   return (
-    <section className="bg-gradient-to-b from-muted to-background py-20 px-4">
-      <div className="container mx-auto max-w-7xl">
-        <h2 className="mb-16 text-center text-balance font-bold text-foreground text-4xl md:text-5xl">
-          {t.slider.title}
-        </h2>
-
-        {/* Tablón de fotos */}
-        <div className="relative bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20 rounded-3xl shadow-2xl p-8 md:p-12">
-          {/* Textura de corcho (opcional) */}
-          <div
-            className="absolute inset-0 opacity-10 rounded-3xl"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          ></div>
-
-          {/* Grid de fotos */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 relative">
-            {photos
-              .filter((photo) => photo.src)
-              .map((photo) => (
-                <div
-                  key={photo.id}
-                  className="relative group cursor-pointer"
-                  onClick={() => setSelectedPhoto(photo)}
-                >
-                  {/* Chincheta */}
-                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-10">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-red-500 to-red-700 shadow-lg">
-                      <div className="absolute inset-1 rounded-full bg-gradient-to-br from-red-400 to-red-600"></div>
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white/30"></div>
-                    </div>
-                    {/* Sombra de la chincheta */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 bg-black/20 blur-sm rounded-full"></div>
-                  </div>
-
-                  {/* Foto tipo Polaroid */}
-                  <div
-                    className="bg-white p-3 pb-8 shadow-xl transition-all duration-300 group-hover:shadow-2xl group-hover:scale-105 group-hover:z-20"
-                    style={{
-                      transform: `rotate(${photo.rotation}deg)`,
-                      transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                    }}
-                  >
-                    <div className="relative aspect-square overflow-hidden bg-gray-100">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Cinta adhesiva (opcional, aparece en hover) */}
-                  <div className="absolute -top-4 -right-4 w-16 h-8 bg-amber-100/60 dark:bg-amber-200/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -rotate-45 shadow-md"></div>
-                </div>
-              ))}
-          </div>
-        </div>
+    <section className="bg-muted px-4 py-16 md:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading title={t.slider.title} />
+        <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {photos.map((n, index) => (
+            <li
+              key={n}
+              style={{ rotate: `${ROTATIONS[index % ROTATIONS.length]}deg` }}
+            >
+              <button
+                type="button"
+                onClick={() => setSelected(n)}
+                className="block w-full cursor-zoom-in bg-white p-2 pb-6 shadow-md transition-transform hover:scale-[1.03] md:p-3 md:pb-9"
+              >
+                <span className="relative block aspect-square overflow-hidden">
+                  <Image
+                    src={photoSrc(n)}
+                    alt={`${t.ui.gallery.alt} (${index + 1})`}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 270px"
+                    className="object-cover"
+                  />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <Button
+          variant="outline"
+          className="mt-10 h-12 px-6 text-base"
+          aria-expanded={showAll}
+          onClick={() => setShowAll(!showAll)}
+        >
+          {showAll ? t.ui.gallery.showLess : t.ui.gallery.showAll}
+        </Button>
       </div>
 
-      {/* Modal de foto ampliada */}
-      {selectedPhoto && (
-        <div
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center backdrop-blur-sm"
-          onClick={() => setSelectedPhoto(null)}
+      {selected !== null && (
+        <dialog
+          ref={dialogRef}
+          aria-label={t.ui.gallery.alt}
+          onClose={() => setSelected(null)}
+          onClick={() => dialogRef.current?.close()}
+          className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-black/90 p-4"
         >
           <button
-            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors p-2 rounded-full bg-white/10 hover:bg-white/20"
-            onClick={() => setSelectedPhoto(null)}
-            aria-label="Cerrar"
+            type="button"
+            aria-label={t.ui.gallery.close}
+            className="absolute right-4 top-4 z-10 rounded-full bg-black/60 p-2.5 text-white hover:bg-black"
           >
-            <X size={32} />
+            <X className="h-7 w-7" />
           </button>
-          <img
-            src={selectedPhoto.src}
-            alt={selectedPhoto.alt}
-            className="max-w-4xl w-full h-auto max-h-[90vh] object-contain rounded-xl shadow-2xl"
-            style={{ margin: "0 auto" }}
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
+          <div className="relative h-full w-full">
+            <Image
+              src={photoSrc(selected)}
+              alt={t.ui.gallery.alt}
+              fill
+              sizes="100vw"
+              className="object-contain"
+            />
+          </div>
+        </dialog>
       )}
     </section>
   );

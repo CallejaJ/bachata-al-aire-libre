@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "./LanguageProvider";
 
 export default function WhatsAppWidget({
   phoneNumber = "34123456789",
   message = "Hola Carlos, me gustaría obtener más información sobre las clases de bachata.",
   companyName = "Bachata al Aire Libre",
 }) {
+  const { t } = useLanguage();
   const [showWhatsApp, setShowWhatsApp] = useState(false);
 
   const handleWhatsAppClick = () => {
@@ -23,9 +25,9 @@ export default function WhatsAppWidget({
       {/* Botón flotante de WhatsApp */}
       <motion.button
         type="button"
-        aria-label="Abrir chat de WhatsApp"
+        aria-label={t.ui.whatsapp.open}
         onClick={() => setShowWhatsApp(!showWhatsApp)}
-        className="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group"
+        className="fixed bottom-6 right-6 z-40 bg-[#0b7a3e] hover:bg-[#096733] text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group"
         initial={{ opacity: 0, scale: 0, y: 100 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{
@@ -36,7 +38,7 @@ export default function WhatsAppWidget({
         }}
         whileHover={{
           scale: 1.1,
-          backgroundColor: "#059669",
+          backgroundColor: "#096733",
           boxShadow:
             "0 20px 25px -5px rgba(5, 150, 105, 0.3), 0 10px 10px -5px rgba(5, 150, 105, 0.2)",
         }}
@@ -46,20 +48,6 @@ export default function WhatsAppWidget({
           <MessageCircle className="w-6 h-6" />
         </div>
 
-        {/* Efecto de ondas en el fondo */}
-        <motion.div
-          className="absolute inset-0 rounded-full border-2 border-white/30"
-          initial={{ scale: 1, opacity: 0.6 }}
-          whileHover={{ scale: 1.4, opacity: 0 }}
-          transition={{ duration: 0.6 }}
-        />
-
-        {/* Indicador de notificación */}
-        <motion.div
-          className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
       </motion.button>
 
       {/* WhatsApp Popup */}
@@ -88,23 +76,21 @@ export default function WhatsAppWidget({
               }}
             >
               {/* Header */}
-              <div className="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 flex items-center justify-between">
+              <div className="bg-gradient-to-r from-[#0b7a3e] to-[#0b7a3e] text-white p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center relative">
                     <MessageCircle className="w-6 h-6 text-green-500" />
-                    {/* Indicador en línea */}
-                    <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white" />
                   </div>
                   <div>
                     <span className="font-medium text-sm block">
                       {companyName}
                     </span>
-                    <span className="text-xs text-green-100">En línea</span>
+                    <span className="text-xs text-white/90">WhatsApp</span>
                   </div>
                 </div>
                 <button
                   type="button"
-                  aria-label="Cerrar ventana de WhatsApp"
+                  aria-label={t.ui.whatsapp.close}
                   onClick={() => setShowWhatsApp(false)}
                   className="text-white hover:bg-white hover:bg-opacity-20 rounded-full p-2 transition-all duration-200 hover:scale-110"
                 >
@@ -124,21 +110,18 @@ export default function WhatsAppWidget({
                   <div className="absolute -left-2 top-3 w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-4 border-r-white" />
                   <p className="text-gray-800 text-sm font-medium flex items-center gap-2">
                     <span className="text-lg">👋</span>
-                    ¡Hola!
+                    {t.ui.whatsapp.hello}
                   </p>
                   <p className="text-gray-600 text-sm mt-2 leading-relaxed">
-                    ¿En qué podemos ayudarte hoy? Estamos aquí para resolver
-                    todas tus consultas.
+                    {t.ui.whatsapp.body}
                   </p>
-                  <p className="text-xs text-gray-400 mt-2">Hace un momento</p>
                 </motion.div>
 
                 {/* Botón para abrir WhatsApp */}
                 <motion.button
                   type="button"
-                  aria-label="Abrir chat de WhatsApp en nueva ventana"
                   onClick={handleWhatsAppClick}
-                  className="w-full bg-green-500 hover:bg-green-600 text-white py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 font-medium text-sm hover:shadow-md relative overflow-hidden group"
+                  className="w-full bg-[#0b7a3e] hover:bg-[#096733] text-white py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 font-medium text-sm hover:shadow-md relative overflow-hidden group"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   initial={{ opacity: 0, y: 20 }}
@@ -148,12 +131,12 @@ export default function WhatsAppWidget({
                   {/* Efecto de brillo */}
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                   <MessageCircle className="w-5 h-5" />
-                  Iniciar conversación
+                  {t.ui.whatsapp.start}
                 </motion.button>
 
                 {/* Mensaje de privacidad */}
                 <p className="text-xs text-gray-500 text-center mt-3">
-                  Al hacer clic, aceptas iniciar una conversación por WhatsApp
+                  {t.ui.whatsapp.privacy}
                 </p>
               </div>
             </motion.div>

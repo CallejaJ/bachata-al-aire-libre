@@ -2,6 +2,7 @@
 
 import { useLanguage } from "./LanguageProvider";
 import { Star } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
 import {
   Carousel,
   CarouselContent,
@@ -16,18 +17,14 @@ export function Testimonials() {
   const { t } = useLanguage();
 
   return (
-    <section className="bg-muted/50 py-20 px-4">
-      <div className="container mx-auto">
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-balance font-bold text-foreground text-4xl md:text-5xl">
-            {t.testimonials.title}
-          </h2>
-          <p className="text-balance text-muted-foreground text-xl">
-            {t.testimonials.subtitle}
-          </p>
-        </div>
+    <section className="px-4 py-16 md:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          title={t.testimonials.title}
+          subtitle={t.testimonials.subtitle}
+        />
 
-        <div className="mx-auto max-w-6xl">
+        <div>
           <Carousel
             opts={{
               align: "start",
@@ -38,14 +35,14 @@ export function Testimonials() {
             <CarouselContent>
               {t.testimonials.items.map((testimonial, index) => (
                 <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                  <Card className="h-full border-2 hover:shadow-lg transition-shadow">
+                  <Card className="h-full py-0 shadow-none">
                     <CardContent className="p-6 flex flex-col h-full">
                       {/* Rating */}
                       <div className="flex gap-1 mb-4">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className="h-5 w-5 fill-primary text-primary"
+                            className="h-5 w-5 fill-[var(--sun)] text-[var(--sun)]"
                           />
                         ))}
                       </div>
@@ -56,7 +53,7 @@ export function Testimonials() {
                           {testimonial.tags.map((tag, tagIndex) => (
                             <span
                               key={tagIndex}
-                              className="inline-block bg-secondary/20 text-secondary-foreground text-xs px-2 py-1 rounded-full"
+                              className="inline-block bg-muted text-foreground text-sm px-3 py-1 rounded-full"
                             >
                               {tag}
                             </span>
@@ -78,13 +75,13 @@ export function Testimonials() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex" />
-            <CarouselNext className="hidden md:flex" />
+            <CarouselPrevious className="hidden xl:flex" />
+            <CarouselNext className="hidden xl:flex" />
           </Carousel>
         </div>
 
         {/* Meetup Link */}
-        <div className="mt-12 text-center">
+        <div className="mt-8">
           <a
             href="https://www.meetup.com/es-ES/baila-salsa-y-bachata/feedback-overview/reviews/?rating=5"
             target="_blank"
