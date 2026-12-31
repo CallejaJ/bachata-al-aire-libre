@@ -111,3 +111,27 @@ test("la portada no se desborda en horizontal", async ({ page }) => {
   );
   expect(extra).toBeLessThanOrEqual(0);
 });
+
+test("el menú del móvil tapa la página y lleva a cada sección", async ({ page }) => {
+  await mockExternal(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Rechazar" }).click();
+  await page.getByRole("button", { name: "Menú" }).click();
+
+  const menu = page.locator("[data-mobile-menu]");
+  const box = (await menu.boundingBox())!;
+  expect(box.y + box.height).toBeCloseTo(page.viewportSize()!.height, 0);
+  // Los botones flotantes quedan debajo del menú.
+  const covered = await page
+    .getByRole("button", { name: "Abrir chat de WhatsApp" })
+    .evaluate((button) => {
+      const { x, y, width, height } = button.getBoundingClientRect();
+      const top = document.elementFromPoint(x + width / 2, y + height / 2);
+      return !button.contains(top);
+    });
+  expect(covered).toBe(true);
+
+  await menu.getByRole("link", { name: "Tarifas" }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator("#pricing")).toBeInViewport({ ratio: 0.3 });
+});

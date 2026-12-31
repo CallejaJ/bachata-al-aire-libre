@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { withLang } from "@/lib/lang";
 import { useLanguage } from "./LanguageProvider";
 import { LanguageSelector } from "./LanguageSelector";
@@ -12,6 +12,15 @@ export function Header() {
   const { t, language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   const links = [
     { label: t.ui.nav.how, href: "/#como-funciona" },
@@ -73,23 +82,26 @@ export function Header() {
       </div>
 
       {isOpen && (
-        <nav className="border-t border-white/15 pb-6 pt-2 lg:hidden">
+        <nav
+          data-mobile-menu
+          className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto overscroll-contain border-t border-white/15 bg-[var(--night)] px-4 pb-6 pt-2 md:px-6 lg:hidden"
+        >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={close}
-              className="block border-b border-white/10 py-3.5 font-medium"
+              className="border-b border-white/10 py-4 text-xl font-semibold"
             >
               {link.label}
             </Link>
           ))}
-          <div className="mt-5 flex items-center justify-between gap-3">
+          <div className="mt-auto space-y-5 pt-8">
             <LanguageSelector onSelect={close} />
             <Link
               href="/#pricing"
               onClick={close}
-              className="rounded-lg bg-[var(--sun)] px-4 py-2.5 text-sm font-semibold text-[var(--night)]"
+              className="block rounded-lg bg-[var(--sun)] px-6 py-4 text-center text-lg font-semibold text-[var(--night)]"
             >
               {t.hero.cta}
             </Link>
